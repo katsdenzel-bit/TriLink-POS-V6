@@ -1,0 +1,25 @@
+{% extends "layout.html" %}
+{% block content %}
+<div class="card">
+  <h2>Loyalty Rewards</h2>
+  <p>Earn 1 point per UGX 1,000 spent. Rewards:</p>
+  <ul>
+    <li>3 months continuous: Free 1-day access</li>
+    <li>6 months continuous: Free 3-day access</li>
+    <li>12 months: Free week of Endless Surf</li>
+  </ul>
+  <form method="post">
+    <label>Phone Number</label>
+    <input name="phone" required/>
+    <button class="btn btn-outline">Check My Points</button>
+  </form>
+  {% if loyalty %}
+    <p>Total Points: <strong>{{ loyalty.points }}</strong></p>
+    <p>Tier: <strong>{{ loyalty.tier }}</strong></p>
+    {% if loyalty.rewards %}
+      <h3>Available Rewards</h3>
+      <ul>{% for r in loyalty.rewards %}<li>{{ r }}</li>{% endfor %}</ul>
+    {% endif %}
+  {% endif %}
+</div>
+{% endblock %}

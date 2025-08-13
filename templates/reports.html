@@ -1,0 +1,13 @@
+{% extends "layout.html" %}
+{% block content %}
+<div class="card">
+  <h2>Report — {{ scope }}</h2>
+  <p>Total Revenue: <strong>UGX {{ total }}</strong></p>
+  <table>
+    <tr><th>Time</th><th>Phone</th><th>Plan</th><th>Amount</th></tr>
+    {% for r in rows %}
+      <tr><td>{{ r.created_at }}</td><td>{{ r.phone }}</td><td>{{ r.plan_name }}</td><td>{{ r.amount }}</td></tr>
+    {% endfor %}
+  </table>
+</div>
+{% endblock %}

@@ -1,0 +1,12 @@
+{% extends "layout.html" %}
+{% block content %}
+<div class="card">
+  <h1>Our Plans</h1>
+  <table>
+    <tr><th>Plan</th><th>Duration</th><th>Price</th></tr>
+    {% for code,p in plans.items() %}
+      <tr><td>{{ p.name }}</td><td>{{ p.duration_hours }} hours</td><td>UGX {{ p.price }}</td></tr>
+    {% endfor %}
+  </table>
+</div>
+{% endblock %}

@@ -1,0 +1,70 @@
+{% extends "layout.html" %}
+{% block content %}
+<div class="grid grid-3">
+  <div class="card">
+    <h3>Pricing</h3>
+    <form method="post" action="/admin/pricing">
+      {% for code,p in plans.items() %}
+        <div style="margin-bottom:10px">
+          <label>{{ p.name }} (UGX)</label>
+          <input name="{{ code }}" value="{{ p.price }}" />
+        </div>
+      {% endfor %}
+      <button class="btn btn-primary">Save</button>
+    </form>
+  </div>
+  <div class="card">
+    <h3>Generate Vouchers</h3>
+    <form method="post" action="/admin/vouchers">
+      <label>Plan</label>
+      <select name="plan_code">
+        {% for code,p in plans.items() %}
+          <option value="{{ code }}">{{ p.name }}</option>
+        {% endfor %}
+      </select>
+      <label>Quantity</label>
+      <input type="number" name="qty" min="1" value="10"/>
+      <button class="btn btn-accent">Generate</button>
+    </form>
+  </div>
+  <div class="card">
+    <h3>Reports</h3>
+    <form method="get" action="/admin/reports">
+      <label>Date</label><input type="date" name="date"/>
+      <button class="btn btn-outline">Daily Report</button>
+    </form>
+    <form method="get" action="/admin/reports">
+      <label>Month (YYYY-MM)</label><input type="month" name="month"/>
+      <button class="btn btn-outline">Monthly Report</button>
+    </form>
+    <a class="btn btn-outline" href="/admin/export.csv">Export CSV</a>
+  </div>
+</div>
+
+<div class="card">
+  <h3>Recent Transactions</h3>
+  <table>
+    <tr><th>Time</th><th>Phone</th><th>Plan</th><th>Amount</th><th>Voucher</th></tr>
+    {% for t in recent %}
+      <tr><td>{{ t.created_at }}</td><td>{{ t.phone }}</td><td>{{ t.plan_name }}</td><td>{{ t.amount }}</td><td>{{ t.voucher_code }}</td></tr>
+    {% endfor %}
+  </table>
+</div>
+
+<div class="card">
+  <h3>Registered Devices</h3>
+  <table>
+    <tr><th>Phone</th><th>MAC</th><th>Status</th><th></th></tr>
+    {% for d in devices %}
+      <tr><td>{{ d.phone }}</td><td>{{ d.mac }}</td><td>{{ 'Blocked' if d.blocked else 'Allowed' }}</td>
+        <td>
+          <form method="post" action="/admin/devices/toggle" style="display:inline">
+            <input type="hidden" name="mac" value="{{ d.mac }}"/>
+            <button class="btn btn-outline">{{ 'Unblock' if d.blocked else 'Block' }}</button>
+          </form>
+        </td>
+      </tr>
+    {% endfor %}
+  </table>
+</div>
+{% endblock %}

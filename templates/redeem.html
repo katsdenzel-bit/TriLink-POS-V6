@@ -1,0 +1,19 @@
+{% extends "layout.html" %}
+{% block content %}
+<div class="card">
+  <h2>Redeem Voucher</h2>
+  <form method="post">
+    <label>Voucher Code</label>
+    <input name="code" required/>
+    <label>Phone Number</label>
+    <input name="phone" required/>
+    <label>Device MAC</label>
+    <input name="mac" required/>
+    <button class="btn btn-accent">Start Session</button>
+  </form>
+  <p>Active session time remaining: <span class="countdown">--</span></p>
+</div>
+{% endblock %}
+{% block scripts %}
+<script>startHeartbeat("{{ session_id or '' }}");</script>
+{% endblock %}

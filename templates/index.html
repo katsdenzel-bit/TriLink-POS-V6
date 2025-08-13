@@ -1,0 +1,44 @@
+{% extends "layout.html" %}
+{% block content %}
+<div class="grid grid-3">
+  <div class="card">
+    <h2>Instant Surf</h2>
+    <p>Unlimited internet for a day.</p>
+    <div class="badge">UGX {{ plans['daily'].price }}</div>
+    <form method="post" action="/buy">
+      <input type="hidden" name="plan_code" value="daily"/>
+      <label>Phone Number</label>
+      <input name="phone" placeholder="07xx..." required/>
+      <label>Device MAC (optional)</label>
+      <input name="mac" placeholder="aa:bb:cc:dd:ee:ff"/>
+      <button class="btn btn-primary" type="submit">Buy Voucher</button>
+    </form>
+  </div>
+  <div class="card">
+    <h2>Flexi Surf</h2>
+    <p>Weekly unlimited with 5% discount.</p>
+    <div class="badge">UGX {{ plans['weekly'].price }}</div>
+    <form method="post" action="/buy">
+      <input type="hidden" name="plan_code" value="weekly"/>
+      <label>Phone Number</label>
+      <input name="phone" required/>
+      <label>Device MAC (optional)</label>
+      <input name="mac"/>
+      <button class="btn btn-primary" type="submit">Buy Voucher</button>
+    </form>
+  </div>
+  <div class="card">
+    <h2>Endless Surf</h2>
+    <p>Monthly unlimited with 10% discount.</p>
+    <div class="badge">UGX {{ plans['monthly'].price }}</div>
+    <form method="post" action="/buy">
+      <input type="hidden" name="plan_code" value="monthly"/>
+      <label>Phone Number</label>
+      <input name="phone" required/>
+      <label>Device MAC (optional)</label>
+      <input name="mac"/>
+      <button class="btn btn-primary" type="submit">Buy Voucher</button>
+    </form>
+  </div>
+</div>
+{% endblock %}
